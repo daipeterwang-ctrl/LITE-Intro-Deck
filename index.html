@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumentum (NASDAQ: LITE) — Feb 2026</title>
+<style>
+  :root {
+    --primary: #0a2540;
+    --accent: #00b4d8;
+    --accent2: #0077b6;
+    --bg: #f8f9fb;
+    --card: #ffffff;
+    --text: #1a1a2e;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --green: #10b981;
+    --red: #ef4444;
+    --orange: #f59e0b;
+    --purple: #8b5cf6;
+    --ppt-blue: #4472C4;
+    --ppt-orange: #ED7D31;
+    --ppt-gray: #C0C0C0;
+    --ppt-green: #70AD47;
+    --ppt-text: #444444;
+    --ppt-peach: #FBE5D6;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--primary);
+    color: #fff;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 32px; height: 56px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+  nav .logo { font-weight: 700; font-size: 18px; letter-spacing: .5px; }
+  nav .logo span { color: var(--accent); }
+  nav .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+  nav .nav-links a {
+    color: rgba(255,255,255,.7); text-decoration: none; font-size: 12px;
+    padding: 4px 8px; border-radius: 4px; transition: .2s;
+  }
+  nav .nav-links a:hover, nav .nav-links a.active {
+    color: #fff; background: rgba(255,255,255,.12);
+  }
+
+  /* ---- SLIDE SECTIONS ---- */
+  .slide {
+    padding: 48px 32px;
+    display: flex; flex-direction: column; align-items: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .slide:first-of-type { padding-top: 80px; }
+  .slide-inner { max-width: 1100px; width: 100%; }
+  .slide-num {
+    font-size: 12px; font-weight: 600; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 8px;
+  }
+  .slide h2 {
+    font-size: 26px; font-weight: 700; color: var(--primary);
+    margin-bottom: 24px; line-height: 1.35;
+  }
+  .slide h3 {
+    font-size: 18px; font-weight: 600; color: var(--primary);
+    margin: 20px 0 12px; border-left: 3px solid var(--accent); padding-left: 12px;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--primary) 0%, #0d3b66 50%, var(--accent2) 100%);
+    color: #fff; text-align: center; padding: 80px 32px;
+  }
+  .hero h1 { font-size: 52px; font-weight: 800; margin-bottom: 8px; }
+  .hero h1 span { color: var(--accent); }
+  .hero .subtitle { font-size: 20px; opacity: .8; margin-bottom: 32px; }
+  .hero .tag {
+    display: inline-block; padding: 8px 20px; border: 1px solid rgba(255,255,255,.3);
+    border-radius: 24px; font-size: 14px; letter-spacing: 1px; opacity: .7;
+  }
+
+  /* ---- CARDS & GRID ---- */
+  .card {
+    background: var(--card); border-radius: 12px; padding: 24px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06); border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+  /* ---- TABLES ---- */
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { background: var(--primary); color: #fff; font-weight: 600; font-size: 13px; }
+  tr:hover { background: #f1f5f9; }
+
+  /* ---- QUOTE ---- */
+  .quote {
+    background: #f0f9ff; border-left: 4px solid var(--accent);
+    padding: 16px 20px; margin: 12px 0; border-radius: 0 8px 8px 0;
+    font-style: italic; font-size: 14px; color: #334155;
+  }
+  .quote .src { font-style: normal; font-weight: 600; color: var(--accent2); margin-top: 6px; font-size: 12px; }
+
+  /* ---- TIMELINE ---- */
+  .timeline { position: relative; padding-left: 28px; margin: 16px 0; }
+  .timeline::before {
+    content: ''; position: absolute; left: 8px; top: 4px; bottom: 4px;
+    width: 2px; background: var(--accent);
+  }
+  .timeline .event { position: relative; margin-bottom: 16px; }
+  .timeline .event::before {
+    content: ''; position: absolute; left: -24px; top: 6px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--accent); border: 2px solid #fff;
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+  .timeline .event .date { font-weight: 700; color: var(--accent2); font-size: 13px; }
+  .timeline .event p { font-size: 14px; color: #475569; margin-top: 2px; }
+
+  /* ---- BADGES ---- */
+  .badge {
+    display: inline-block; padding: 3px 10px; border-radius: 12px;
+    font-size: 12px; font-weight: 600;
+  }
+  .badge-blue { background: #dbeafe; color: #1e40af; }
+  .badge-green { background: #d1fae5; color: #065f46; }
+  .badge-orange { background: #fef3c7; color: #92400e; }
+  .badge-purple { background: #ede9fe; color: #5b21b6; }
+
+  /* ---- PROGRESS BAR ---- */
+  .bar-container { margin: 8px 0; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .bar-track { height: 24px; background: #e5e7eb; border-radius: 12px; overflow: hidden; position: relative; }
+  .bar-fill { height: 100%; border-radius: 12px; display: flex; align-items: center; padding-left: 10px; font-size: 12px; font-weight: 600; color: #fff; }
+
+  /* ---- FLOW DIAGRAM ---- */
+  .flow { display: flex; align-items: center; gap: 0; margin: 16px 0; flex-wrap: wrap; }
+  .flow-step {
+    background: var(--primary); color: #fff; padding: 10px 18px;
+    border-radius: 8px; font-size: 13px; font-weight: 600; text-align: center;
+    min-width: 120px;
+  }
+  .flow-step.highlight { background: var(--accent); }
+  .flow-arrow { font-size: 22px; color: var(--muted); margin: 0 4px; }
+
+  /* ---- STATS ---- */
+  .stat-box { text-align: center; padding: 20px; }
+  .stat-box .num { font-size: 36px; font-weight: 800; color: var(--accent2); }
+  .stat-box .label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+  /* ---- MISC ---- */
+  ul { padding-left: 20px; margin: 8px 0; }
+  li { margin-bottom: 6px; font-size: 14px; }
+  .text-muted { color: var(--muted); font-size: 13px; }
+  .text-sm { font-size: 13px; }
+  .mt-16 { margin-top: 16px; }
+  .mb-16 { margin-bottom: 16px; }
+  .highlight-text { color: var(--accent2); font-weight: 700; }
+  .section-divider { height: 2px; background: linear-gradient(90deg, var(--accent), transparent); margin: 24px 0; }
+
+  /* ---- TOOLTIP ---- */
+  .term {
+    position: relative; cursor: help;
+    color: var(--accent2); font-weight: 600;
+    border-bottom: 1.5px dashed var(--accent2);
+  }
+  .term .tip {
+    visibility: hidden; opacity: 0;
+    position: absolute; bottom: calc(100% + 8px); left: 50%;
+    transform: translateX(-50%);
+    background: var(--primary); color: #fff;
+    padding: 10px 14px; border-radius: 8px;
+    font-size: 13px; font-weight: 400; line-height: 1.5;
+    width: 280px; text-align: left;
+    box-shadow: 0 4px 16px rgba(0,0,0,.2);
+    pointer-events: none;
+    transition: opacity .2s, visibility .2s;
+    z-index: 50;
+  }
+  .term .tip::after {
+    content: ''; position: absolute; top: 100%; left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent; border-top-color: var(--primary);
+  }
+  .term:hover .tip { visibility: visible; opacity: 1; }
+
+  /* ---- PPT CHARTS ---- */
+  .vbar-chart { display:flex; align-items:flex-end; gap:12px; }
+  .vbar { flex:1; display:flex; flex-direction:column; align-items:center; }
+  .vbar-yoy { font-size:11px; font-weight:700; color:var(--ppt-orange); min-height:16px; margin-bottom:2px; }
+  .vbar-value { font-size:12px; font-weight:700; color:#444; margin-bottom:4px; white-space:nowrap; }
+  .vbar-bar { width:100%; border-radius:4px 4px 0 0; min-height:4px; transition:filter .2s; cursor:default; }
+  .vbar-bar:hover { filter:brightness(1.12); }
+  .vbar-label { font-size:11px; color:#888; margin-top:6px; text-align:center; }
+
+  .hbar-row { display:flex; align-items:center; margin:8px 0; }
+  .hbar-name { width:110px; font-size:13px; font-weight:600; color:#444; text-align:right; padding-right:12px; flex-shrink:0; }
+  .hbar-track { flex:1; height:28px; background:#f0f0f0; border-radius:4px; }
+  .hbar-fill { height:100%; border-radius:4px; display:flex; align-items:center; padding-left:10px; font-size:12px; color:#fff; font-weight:600; transition:filter .2s; }
+  .hbar-fill:hover { filter:brightness(1.1); }
+  .hbar-pct { margin-left:10px; font-size:13px; font-weight:700; color:#444; white-space:nowrap; flex-shrink:0; }
+
+  .qbar-chart { display:flex; align-items:flex-end; gap:3px; }
+  .qbar { flex:1; display:flex; flex-direction:column; align-items:center; }
+  .qbar-bar { width:100%; border-radius:3px 3px 0 0; min-height:2px; transition:filter .2s; cursor:default; position:relative; }
+  .qbar-bar:hover { filter:brightness(1.15); }
+  .qbar-bar:hover::after { content:attr(data-val); position:absolute; bottom:calc(100% + 6px); left:50%; transform:translateX(-50%); background:rgba(0,0,0,.85); color:#fff; padding:4px 8px; border-radius:4px; font-size:11px; white-space:nowrap; pointer-events:none; z-index:10; }
+  .qbar-label { font-size:9px; color:#999; margin-top:4px; white-space:nowrap; }
+
+  .chart-legend { display:flex; gap:16px; margin:8px 0; font-size:12px; color:#666; flex-wrap:wrap; }
+  .chart-legend span { display:inline-flex; align-items:center; gap:4px; }
+  .chart-legend i { width:12px; height:12px; border-radius:2px; display:inline-block; font-style:normal; }
+
+  .donut-wrap, .pie-wrap { display:flex; align-items:center; gap:28px; flex-wrap:wrap; }
+  .donut-outer { width:200px; height:200px; border-radius:50%; position:relative; box-shadow:0 2px 8px rgba(0,0,0,.08); flex-shrink:0; }
+  .donut-hole { position:absolute; top:25%; left:25%; width:50%; height:50%; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; flex-direction:column; }
+  .pie-outer { width:200px; height:200px; border-radius:50%; box-shadow:0 2px 8px rgba(0,0,0,.08); flex-shrink:0; }
+  .chart-labels { display:flex; flex-direction:column; gap:10px; }
+  .chart-labels .cl-item { display:flex; align-items:center; gap:8px; font-size:14px; }
+  .chart-labels .cl-dot { width:16px; height:16px; border-radius:3px; flex-shrink:0; }
+
+  .flow-ppt .flow-step { background:var(--ppt-blue); }
+  .flow-ppt .flow-step.hl { background:var(--ppt-orange); }
+
+  .fade-in { opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; }
+  .fade-in.visible { opacity:1; transform:translateY(0); }
+
+  /* CPO callout on hover */
+  .cpo-rev-cell:hover .cpo-callout { opacity: 1 !important; visibility: visible !important; }
+
+  @media (max-width: 768px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 32px; }
+    .slide h2 { font-size: 20px; }
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+    nav .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">LITE <span>Intro Deck</span></div>
+  <div class="nav-links">
+    <a href="#overview">Overview</a>
+    <a href="#revenue">Revenue</a>
+    <a href="#lasers">Lasers</a>
+    <a href="#transceivers">Transceivers</a>
+    <a href="#ocs">OCS</a>
+    <a href="#cpo">CPO</a>
+    <a href="#future">Future</a>
+  </div>
+</nav>
+
+<!-- SLIDE 1: HERO -->
+<section class="hero" id="top">
+  <div>
+    <h1>Lumentum <span>(NASDAQ: LITE)</span></h1>
+    <p class="subtitle">Leading the Photonic Revolution in AI Infrastructure</p>
+    <div class="tag">FEB 2026</div>
+  </div>
+</section>
+
+<!-- SLIDE 2: COMPANY OVERVIEW -->
+<section class="slide" id="overview">
+  <div class="slide-inner">
+    <div class="slide-num">Company Overview</div>
+    <h2>Lumentum is a leading laser / optical transceiver specialist expanding into <span class="term">OCS<span class="tip">Optical Circuit Switch — a MEMS-based all-optical switch that routes light signals without converting to electrical signals, eliminating O-E-O latency. Used in Google's TPU Superpod for scale-up networking.</span></span> for TPU scale-up and ELS for NVIDIA's CPO</h2>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>About Lumentum</h3>
+        <ul>
+          <li>Global leader in optical and photonic products powering AI infrastructure, hyperscale data centers, and advanced industrial applications</li>
+          <li><strong>Segments:</strong> Components (laser chips, sub-assemblies) and Systems (optical modules, OCS, industrial lasers)</li>
+          <li><strong>HQ:</strong> San Jose, California</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Management</h3>
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:12px;">
+          <img src="michael_hurlston_headshot.png" alt="Michael Hurlston" style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);flex-shrink:0;">
+          <div>
+            <p style="font-size:16px;font-weight:700;margin-bottom:2px;">Michael Hurlston</p>
+            <p style="font-size:13px;color:var(--muted);">President &amp; CEO (Feb 2025 – present)</p>
+          </div>
+        </div>
+        <ul>
+          <li>BSc &amp; MSc in Electrical Engineering; MBA from UC Davis</li>
+          <li>Previously President &amp; CEO of Synaptics (2019–2025)</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>History &amp; Business Evolution</h3>
+    <div class="timeline">
+      <div class="event">
+        <div class="date">Aug 2015</div>
+        <p>Spun out of JDS Uniphase, taking over optical communications and commercial laser business</p>
+      </div>
+      <div class="event">
+        <div class="date">Dec 2018</div>
+        <p>Acquired <strong>Oclaro</strong> — absorbed <span class="term">InP<span class="tip">Indium Phosphide — a semiconductor compound material essential for manufacturing high-speed laser chips (EML, CW). InP to lasers is what silicon is to ICs. Currently facing persistent supply shortages.</span></span> laser and photonic integrated circuit technologies</p>
+      </div>
+      <div class="event">
+        <div class="date">2021</div>
+        <p>Accelerated 100G EML production for hyperscale data centers leveraging high-volume InP capabilities</p>
+      </div>
+      <div class="event">
+        <div class="date">Nov 2023</div>
+        <p>Acquired <strong>Cloud Light</strong> — expanded into <span class="term">SiPho<span class="tip">Silicon Photonics — a technology that uses silicon as the optical medium to create photonic devices. Instead of integrating the laser on-chip (like EML), SiPho uses a discrete external CW laser paired with a silicon-based modulator. Enables lower cost at scale but requires ultra-high-power laser sources.</span></span>-based optical transceiver module market</p>
+      </div>
+      <div class="event">
+        <div class="date">2024</div>
+        <p>Developed MEMS-based OCS platform; recognized first OCS revenue in C2Q25</p>
+      </div>
+      <div class="event">
+        <div class="date">Mar 2025</div>
+        <p>Confirmed LITE lasers deployed as ELS in NVIDIA's CPO networking switches; material revenue expected from C4Q26</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 3: REVENUE BREAKDOWN (PPT-style) -->
+<section class="slide" id="revenue">
+  <div class="slide-inner">
+    <div class="slide-num">Revenue Breakdown</div>
+    <h2>Datacom lasers and transceivers make up Lumentum's core revenue, while OCS and CPO ELS businesses are two crucial new drivers</h2>
+    <!-- Grid content -->
+    <div style="overflow-x:auto;margin-top:16px;">
+      <!-- Column headers -->
+      <div style="display:grid;grid-template-columns:160px 200px 1fr 1fr 1fr;gap:0;align-items:stretch;">
+        <!-- Header row -->
+        <div style="padding:8px;"></div>
+        <div style="padding:8px 12px;border:1.5px solid #ED7D31;border-radius:4px;margin:4px 6px;text-align:center;">
+          <span style="color:#ED7D31;font-weight:700;font-size:14px;">Revenue</span>
+          <span style="color:#444;font-size:12px;margin-left:4px;">($M)</span>
+        </div>
+        <div style="padding:8px 12px;border:1.5px solid #ED7D31;border-radius:4px;margin:4px 6px;text-align:center;">
+          <span style="color:#ED7D31;font-weight:700;font-size:14px;">Main Products</span>
+        </div>
+        <div style="padding:8px 12px;border:1.5px solid #ED7D31;border-radius:4px;margin:4px 6px;text-align:center;">
+          <span style="color:#ED7D31;font-weight:700;font-size:14px;">LITE's Position</span>
+        </div>
+        <div style="padding:8px 12px;border:1.5px solid #ED7D31;border-radius:4px;margin:4px 6px;text-align:center;">
+          <span style="color:#ED7D31;font-weight:700;font-size:14px;">LITE's Major Competitors</span>
+        </div>
+
+        <!-- Legend row -->
+        <div></div>
+        <div style="padding:4px 12px;display:flex;align-items:center;gap:12px;font-size:12px;color:#444;">
+          <span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:12px;height:12px;background:#4472C4;border-radius:2px;display:inline-block;"></span>CY2025</span>
+          <span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:12px;height:12px;background:#ED7D31;border-radius:2px;display:inline-block;"></span>CY2026E</span>
+        </div>
+        <div></div><div></div><div></div>
+
+        <!-- ROW 1: Datacom Lasers -->
+        <div style="display:flex;align-items:center;gap:8px;padding:10px 4px;border-top:1px solid #e0e0e0;">
+          <span style="width:24px;height:24px;border-radius:50%;border:2px solid #ED7D31;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#ED7D31;flex-shrink:0;">1</span>
+          <span style="background:#FBE5D6;border-radius:4px;padding:8px 10px;font-weight:700;font-size:13px;color:#444;flex:1;text-align:center;">Datacom Lasers</span>
+        </div>
+        <div style="padding:10px 12px;border-top:1px solid #e0e0e0;">
+          <div style="margin-bottom:4px;">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <div style="height:16px;width:44%;background:#4472C4;border-radius:3px;"></div>
+              <span style="font-size:12px;color:#444;white-space:nowrap;">462 (22%)</span>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <div style="height:16px;width:100%;background:#ED7D31;border-radius:3px;"></div>
+              <span style="font-size:12px;color:#444;white-space:nowrap;">1,047 (26%)</span>
+            </div>
+          </div>
+        </div>
+        <div style="padding:10px 12px;border-top:1px solid #e0e0e0;font-size:13px;color:#444;">
+          Mainly <strong>EML</strong> for long-reach / high-performance scenarios
+        </div>
+        <div style="padding:10px 12px;border-top:1px solid #e0e0e0;font-size:13px;color:#444;">
+          <strong>50-60% share in EML</strong> market volume-wise
+        </div>
+        <div style="padding:10px 12px;border-top:1px solid #e0e0e0;display:flex;align-items:center;gap:8px;">
+          <img src="competitor_logo1.png" alt="Coherent" style="height:28px;object-fit:contain;">
+          <img src="competitor_logo2.png" alt="Competitor" style="height:20px;object-fit:contain;">
+        </div>
+
+        <!-- ROW 2: Transceivers -->
+        <div style="display:flex;align-items:center;gap:8px;padding:10px 4px;border-top:1px solid #e0e0e0;">
+          <span style="width:24px;height:24px;border-radius:50%;border:2px solid #ED7D31;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#ED7D31;flex-shrink:0;">2</span>
+          <span style="background:#FBE5D6;border-radius:4px;padding:8px 10px;font-weight:700;font-size:13px;color:#444;flex:1;text-align:center;">Transceivers</span>
+        </div>
+        <div style="padding:10px 12px;border-top:1px solid #e0e0e0;">
+          <div style="margin-bottom:4px;">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <div style="height:16px;width:36%;background:#4472C4;border-radius:3px;"></div>
+              <span style="font-size:12px;color:#444;white-space:nowrap;">378 (18%)</span>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <div style="height:16px;width:72%;background:#ED7D31;border-radius:3px;"></div>
+              <span style="font-size:12px;color:#444;white-space:nowrap;">754 (18%)</span>
+            </div>
+          </div>
+        </div>
+        <div style="padding:10px 12px;border-top:1px solid #e0e0e0;font-size:13px;color:#444;">
+          Fully packaged optical transceivers, mainly <strong>SiPho</strong>-based
+        </div>
+        <div style="padding:10px 12px;border-top:1px solid #e0e0e0;font-size:13px;color:#444;">
+          Low single digit market share
+        </div>
+        <div style="padding:10px 12px;border-top:1px solid #e0e0e0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <img src="competitor_logo3.png" alt="Competitor" style="height:20px;object-fit:contain;">
+          <img src="competitor_logo4.png" alt="Competitor" style="height:24px;object-fit:contain;">
+          <img src="competitor_logo1.png" alt="Coherent" style="height:28px;object-fit:contain;">
+        </div>
+
+        <!-- ROW 3: OCS -->
+        <div style="display:flex;align-items:center;gap:8px;padding:10px 4px;border-top:1px solid #e0e0e0;">
+          <span style="width:24px;height:24px;border-radius:50%;border:2px solid #ED7D31;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#ED7D31;flex-shrink:0;">3</span>
+          <span style="background:#FBE5D6;border-radius:4px;padding:8px 10px;font-weight:700;font-size:13px;color:#444;flex:1;text-align:center;">OCS</span>
+        </div>
+        <div style="padding:10px 12px;border-top:1px solid #e0e0e0;">
+          <div style="margin-bottom:4px;">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <div style="height:16px;width:2%;background:#4472C4;border-radius:3px;min-width:4px;"></div>
+              <span style="font-size:12px;color:#444;white-space:nowrap;">24 (1%)</span>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <div style="height:16px;width:46%;background:#ED7D31;border-radius:3px;"></div>
+              <span style="font-size:12px;color:#444;white-space:nowrap;">480 (12%)</span>
+            </div>
+          </div>
+        </div>
+        <div style="padding:10px 12px;border-top:1px solid #e0e0e0;font-size:13px;color:#444;">
+          Fully packaged OCS
+        </div>
+        <div style="padding:10px 12px;border-top:1px solid #e0e0e0;font-size:13px;color:#444;">
+          <strong>Primary supplier of Google</strong>
+        </div>
+        <div style="padding:10px 12px;border-top:1px solid #e0e0e0;display:flex;align-items:center;gap:8px;">
+          <img src="competitor_logo1.png" alt="Coherent" style="height:28px;object-fit:contain;">
+        </div>
+
+        <!-- ROW 4: CPO -->
+        <div style="display:flex;align-items:center;gap:8px;padding:10px 4px;border-top:1px solid #e0e0e0;position:relative;">
+          <span style="width:24px;height:24px;border-radius:50%;border:2px solid #ED7D31;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#ED7D31;flex-shrink:0;">4</span>
+          <span style="background:#FBE5D6;border-radius:4px;padding:8px 10px;font-weight:700;font-size:13px;color:#444;flex:1;text-align:center;">CPO</span>
+        </div>
+        <div class="cpo-rev-cell" style="padding:10px 12px;border-top:1px solid #e0e0e0;position:relative;cursor:default;">
+          <div style="margin-bottom:4px;">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <div style="height:16px;width:0%;background:#4472C4;border-radius:3px;min-width:4px;"></div>
+              <span style="font-size:12px;color:#444;white-space:nowrap;">0 (0%)</span>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <div style="height:16px;width:7%;background:#ED7D31;border-radius:3px;min-width:4px;"></div>
+              <span style="font-size:12px;color:#444;white-space:nowrap;">75 (2%) <span style="display:inline-block;background:#ED7D31;color:#fff;font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;vertical-align:middle;margin-left:2px;">i</span></span>
+            </div>
+          </div>
+          <!-- Orange callout (appears on hover) -->
+          <div class="cpo-callout" style="position:absolute;bottom:calc(100% + 6px);left:0;background:#ED7D31;color:#fff;font-size:12px;font-weight:600;padding:8px 16px;border-radius:6px;white-space:nowrap;z-index:10;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;pointer-events:none;">
+            Material revenue expected from C1H27
+            <div style="position:absolute;bottom:-5px;left:24px;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:6px solid #ED7D31;"></div>
+          </div>
+        </div>
+        <div style="padding:10px 12px;border-top:1px solid #e0e0e0;font-size:13px;color:#444;">
+          <strong>ELS</strong> that provide high-power continuous-wave (CW) light for optical engines
+        </div>
+        <div style="padding:10px 12px;border-top:1px solid #e0e0e0;font-size:13px;color:#444;">
+          <strong>Primary supplier of NVDA</strong>
+        </div>
+        <div style="padding:10px 12px;border-top:1px solid #e0e0e0;display:flex;align-items:center;gap:8px;">
+          <img src="competitor_logo1.png" alt="Coherent" style="height:28px;object-fit:contain;">
+          <img src="competitor_logo2.png" alt="Competitor" style="height:20px;object-fit:contain;">
+        </div>
+
+        <!-- ROW 5: Others -->
+        <div style="display:flex;align-items:center;gap:8px;padding:10px 4px;border-top:1px solid #e0e0e0;">
+          <span style="width:24px;height:24px;flex-shrink:0;"></span>
+          <span style="background:#F1F1F1;border-radius:4px;padding:8px 10px;font-weight:700;font-size:13px;color:#444;flex:1;text-align:center;">Others</span>
+        </div>
+        <div style="padding:10px 12px;border-top:1px solid #e0e0e0;">
+          <div style="margin-bottom:4px;">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <div style="height:16px;width:100%;background:#4472C4;border-radius:3px;"></div>
+              <span style="font-size:12px;color:#444;white-space:nowrap;">1,241 (59%)</span>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <div style="height:16px;width:100%;background:#ED7D31;border-radius:3px;"></div>
+              <span style="font-size:12px;color:#444;white-space:nowrap;">1,740 (42%)</span>
+            </div>
+          </div>
+        </div>
+        <div style="padding:10px 12px;border-top:1px solid #e0e0e0;font-size:13px;color:#444;">
+          Products for Telecom, Consumer and Industrial
+        </div>
+        <div style="padding:10px 12px;border-top:1px solid #e0e0e0;font-size:13px;color:#444;">
+          Market leader
+        </div>
+        <div style="padding:10px 12px;border-top:1px solid #e0e0e0;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 4: VALUE CHAIN -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="slide-num">Value Chain</div>
+    <h2>Optical transceiver module value chain — laser is a critical upstream component</h2>
+
+    <div style="font-size:15px;font-weight:700;color:var(--ppt-text);margin-bottom:12px;">Two Mainstream Laser Technology Paths</div>
+
+    <!-- VALUE CHAIN GRID -->
+    <div style="overflow-x:auto;">
+      <div style="display:grid;grid-template-columns:120px 1fr 1fr 1fr;gap:0;min-width:800px;font-size:13px;">
+
+        <!-- HEADER ROW: Step numbers -->
+        <div style="padding:8px;"></div>
+        <div style="padding:8px 12px;text-align:center;">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;border:2px solid var(--ppt-orange);color:var(--ppt-orange);font-weight:700;font-size:13px;">1</span>
+          <span style="font-weight:700;color:var(--ppt-orange);margin-left:6px;">Laser</span>
+        </div>
+        <div style="padding:8px 12px;text-align:center;">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;border:2px solid var(--ppt-orange);color:var(--ppt-orange);font-weight:700;font-size:13px;">2</span>
+          <span style="font-weight:700;color:var(--ppt-orange);margin-left:6px;">Sub-Assembly / PIC</span>
+        </div>
+        <div style="padding:8px 12px;text-align:center;">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;border:2px solid var(--ppt-orange);color:var(--ppt-orange);font-weight:700;font-size:13px;">3</span>
+          <span style="font-weight:700;color:var(--ppt-orange);margin-left:6px;">Module / Engine</span>
+        </div>
+
+        <!-- ROW: Conventional Path -->
+        <div style="background:var(--ppt-peach);padding:10px;border-radius:6px 0 0 0;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--ppt-text);text-align:center;border-bottom:1px solid #e0e0e0;">Conventional Path</div>
+        <div style="padding:10px 12px;border-bottom:1px solid #e0e0e0;border-top:1px solid #e0e0e0;">
+          <div style="font-weight:600;color:var(--ppt-text);margin-bottom:6px;">Integrated Laser (<span class="term">EML<span class="tip">Electro-absorption Modulated Laser — integrates laser source and modulator on a single InP chip. Currently dominant for 800G/1.6T AI datacenter transceivers.</span></span>/VCSEL)</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <img src="logos/lumentum.png" alt="Lumentum" style="height:18px;object-fit:contain;border:1.5px solid var(--ppt-orange);border-radius:3px;padding:2px 4px;">
+            <img src="logos/coherent.png" alt="Coherent" style="height:16px;object-fit:contain;">
+            <img src="logos/sumitomo.png" alt="Sumitomo" style="height:16px;object-fit:contain;">
+          </div>
+        </div>
+        <div style="padding:10px 12px;border-bottom:1px solid #e0e0e0;border-top:1px solid #e0e0e0;">
+          <div style="font-weight:600;color:var(--ppt-text);margin-bottom:6px;">TOSA / ROSA</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <img src="logos/lumentum.png" alt="Lumentum" style="height:18px;object-fit:contain;border:1.5px solid var(--ppt-orange);border-radius:3px;padding:2px 4px;">
+            <img src="logos/coherent.png" alt="Coherent" style="height:16px;object-fit:contain;">
+            <img src="logos/macom.jpeg" alt="MACOM" style="height:14px;object-fit:contain;">
+          </div>
+        </div>
+        <div style="padding:10px 12px;border-bottom:1px solid #e0e0e0;border-top:1px solid #e0e0e0;">
+          <div style="font-weight:600;color:var(--ppt-text);margin-bottom:6px;">Module Integration</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <img src="logos/innolight.png" alt="InnoLight" style="height:22px;object-fit:contain;">
+            <img src="logos/eoptolink.png" alt="Eoptolink" style="height:14px;object-fit:contain;">
+            <img src="logos/accelink.png" alt="Accelink" style="height:22px;object-fit:contain;">
+          </div>
+        </div>
+
+        <!-- ROW: SiPho Path -->
+        <div style="background:var(--ppt-peach);padding:10px;border-radius:0 0 0 6px;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--ppt-text);text-align:center;border-bottom:1px solid #e0e0e0;">SiPho Path</div>
+        <div style="padding:10px 12px;border-bottom:1px solid #e0e0e0;">
+          <div style="font-weight:600;color:var(--ppt-text);margin-bottom:6px;">Discrete Laser (<span class="term" style="color:var(--accent2);border-color:var(--accent2);">CW<span class="tip">Continuous-Wave laser — provides a steady beam of light without data modulation. Used as external light source in SiPho and CPO architectures.</span></span>)</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <img src="logos/lumentum.png" alt="Lumentum" style="height:18px;object-fit:contain;border:1.5px solid var(--ppt-orange);border-radius:3px;padding:2px 4px;">
+            <img src="logos/coherent.png" alt="Coherent" style="height:16px;object-fit:contain;">
+          </div>
+        </div>
+        <div style="padding:10px 12px;border-bottom:1px solid #e0e0e0;">
+          <div style="font-weight:600;color:var(--ppt-text);margin-bottom:6px;">SiPho PIC Modulator</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <img src="logos/broadcom.jpeg" alt="Broadcom" style="height:14px;object-fit:contain;">
+            <img src="logos/intel.png" alt="Intel" style="height:24px;object-fit:contain;">
+            <img src="logos/marvell.png" alt="Marvell" style="height:14px;object-fit:contain;">
+          </div>
+        </div>
+        <div style="padding:10px 12px;border-bottom:1px solid #e0e0e0;">
+          <div style="font-weight:600;color:var(--ppt-text);margin-bottom:6px;">Optical Engine Build</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <img src="logos/cloudlight.png" alt="Cloud Light" style="height:18px;object-fit:contain;border:1.5px solid var(--ppt-orange);border-radius:3px;padding:2px 4px;">
+            <img src="logos/innolight.png" alt="InnoLight" style="height:22px;object-fit:contain;">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMMON DOWNSTREAM -->
+    <div style="margin-top:16px;font-size:15px;font-weight:700;color:var(--ppt-text);margin-bottom:8px;">Common Downstream Components</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;font-size:13px;">
+      <div class="card" style="padding:12px;margin:0;">
+        <div style="font-weight:700;color:var(--ppt-orange);margin-bottom:6px;">EICs (Driver/TIA)</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <img src="logos/broadcom.jpeg" alt="Broadcom" style="height:12px;object-fit:contain;">
+          <img src="logos/marvell.png" alt="Marvell" style="height:12px;object-fit:contain;">
+          <img src="logos/maxlinear.png" alt="MaxLinear" style="height:14px;object-fit:contain;">
+          <img src="logos/credo.jpeg" alt="Credo" style="height:14px;object-fit:contain;">
+        </div>
+      </div>
+      <div class="card" style="padding:12px;margin:0;">
+        <div style="font-weight:700;color:var(--ppt-orange);margin-bottom:6px;">Optical Receptacle</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <img src="logos/usconec.png" alt="US Conec" style="height:14px;object-fit:contain;">
+          <img src="logos/senko.png" alt="Senko" style="height:16px;object-fit:contain;">
+          <img src="logos/tfc.png" alt="TFC" style="height:16px;object-fit:contain;">
+        </div>
+      </div>
+      <div class="card" style="padding:12px;margin:0;">
+        <div style="font-weight:700;color:var(--ppt-orange);margin-bottom:6px;">DSP (Incl. Retimer)</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <img src="logos/broadcom.jpeg" alt="Broadcom" style="height:12px;object-fit:contain;">
+          <img src="logos/marvell.png" alt="Marvell" style="height:12px;object-fit:contain;">
+          <img src="logos/credo.jpeg" alt="Credo" style="height:14px;object-fit:contain;">
+        </div>
+      </div>
+      <div class="card" style="padding:12px;margin:0;">
+        <div style="font-weight:700;color:var(--ppt-orange);margin-bottom:6px;">Module Shell / Thermal</div>
+        <div style="font-size:12px;color:var(--muted);">Various suppliers</div>
+      </div>
+    </div>
+
+    <!-- FINAL ASSEMBLY -->
+    <div style="margin-top:16px;font-size:15px;font-weight:700;color:var(--ppt-text);margin-bottom:8px;">Final Assembly</div>
+    <div class="card" style="padding:12px;">
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+        <img src="logos/innolight.png" alt="InnoLight" style="height:24px;object-fit:contain;">
+        <img src="logos/eoptolink.png" alt="Eoptolink" style="height:16px;object-fit:contain;">
+        <img src="logos/accelink.png" alt="Accelink" style="height:24px;object-fit:contain;">
+        <img src="logos/coherent.png" alt="Coherent" style="height:16px;object-fit:contain;">
+        <img src="logos/cloudlight.png" alt="Cloud Light" style="height:20px;object-fit:contain;border:1.5px solid var(--ppt-orange);border-radius:3px;padding:2px 4px;">
+        <img src="logos/hisense.jpeg" alt="Hisense" style="height:14px;object-fit:contain;">
+        <img src="logos/ligent.jpeg" alt="Ligent" style="height:16px;object-fit:contain;">
+        <img src="logos/finisar.jpeg" alt="Finisar" style="height:14px;object-fit:contain;">
+      </div>
+    </div>
+
+    <p class="text-muted mt-16" style="font-size:12px;"><span style="display:inline-block;width:12px;height:12px;border:1.5px solid var(--ppt-orange);border-radius:2px;vertical-align:middle;margin-right:4px;"></span> = Lumentum / Lumentum subsidiary</p>
+  </div>
+</section>
+
+<!-- SLIDE 5: EML LEADERSHIP -->
+<section class="slide" id="lasers">
+  <div class="slide-inner">
+    <div class="slide-num">EML Market Leadership</div>
+    <h2>EML is the dominant technology for 800G and 1.6T transceivers, and Lumentum is the clear leader</h2>
+
+    <div class="grid-2">
+      <!-- Donut: AI Laser Market by Technology -->
+      <div class="card">
+        <h3>AI Laser Market by Technology</h3>
+        <div class="donut-wrap" style="justify-content:center;padding:16px 0;">
+          <div class="donut-outer" style="background:conic-gradient(var(--ppt-orange) 0deg 198deg, var(--ppt-blue) 198deg 270deg, var(--ppt-green) 270deg 360deg);">
+            <div class="donut-hole">
+              <div style="font-size:11px;color:#888;">Market</div>
+              <div style="font-size:14px;font-weight:700;color:#444;">Split</div>
+            </div>
+          </div>
+          <div class="chart-labels">
+            <div class="cl-item"><div class="cl-dot" style="background:var(--ppt-orange);"></div><strong>EML</strong> — 55%</div>
+            <div class="cl-item"><div class="cl-dot" style="background:var(--ppt-blue);"></div><strong>SiPho</strong> — 20%</div>
+            <div class="cl-item"><div class="cl-dot" style="background:var(--ppt-green);"></div><strong>VCSEL</strong> — 25%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pie: EML Market Share -->
+      <div class="card">
+        <h3>EML Market Share (Shipment-wise, 2025E)</h3>
+        <div class="pie-wrap" style="justify-content:center;padding:16px 0;">
+          <div class="pie-outer" style="background:conic-gradient(var(--ppt-orange) 0deg 234deg, var(--ppt-blue) 234deg 288deg, #A5A5A5 288deg 360deg);"></div>
+          <div class="chart-labels">
+            <div class="cl-item"><div class="cl-dot" style="background:var(--ppt-orange);"></div><strong>Lumentum</strong> — 65%</div>
+            <div class="cl-item"><div class="cl-dot" style="background:var(--ppt-blue);"></div><strong>Coherent</strong> — 15%</div>
+            <div class="cl-item"><div class="cl-dot" style="background:#A5A5A5;"></div><strong>Others</strong> — 20%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote" style="margin-top:16px;">
+      "Our lead on EMLs is, you know, second to none. We're introducing 200-gig differential EMLs now to give us another leg up in that market."
+      <div class="src">— Lumentum F2Q26 Earnings Call</div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 6: EML VS SIPHO -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="slide-num">Technology Transition</div>
+    <h2>In the early 1.6T era, EML remains mainstream while SiPho represents a new path — Lumentum is well positioned in both</h2>
+
+    <div class="grid-2">
+      <div class="card" style="border-top:3px solid var(--ppt-orange);">
+        <h3 style="border-left-color:var(--ppt-orange);">EML Path</h3>
+        <p class="text-sm">Laser source and modulator <strong>integrated</strong> on a single InP chip. Mature, high-performance, dominant in 800G today.</p>
+        <div style="margin-top:12px;padding:8px 12px;background:var(--ppt-peach);border-radius:6px;font-size:12px;color:#444;">
+          <strong>Lumentum's edge:</strong> 50-60% EML market share, vertically integrated InP fab
+        </div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--ppt-blue);">
+        <h3 style="border-left-color:var(--ppt-blue);">SiPho Path</h3>
+        <p class="text-sm">Discrete CW laser + separate silicon modulator. Newer, requires ultra-high-power CW lasers — a product where Lumentum has deep expertise.</p>
+        <div style="margin-top:12px;padding:8px 12px;background:#e8f0fe;border-radius:6px;font-size:12px;color:#444;">
+          <strong>Lumentum's edge:</strong> Leading CW laser supplier for SiPho transceivers
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt-16">
+      <h3>Key Takeaways</h3>
+      <ul>
+        <li>Significant AIDC demand growth supports <strong>simultaneous development</strong> of both technology paths</li>
+        <li>SiPho solutions still require <strong>UHP CW lasers</strong> — high-barrier product where Lumentum excels with high margins</li>
+        <li>Lumentum's capacity is <strong>fungible</strong> between CW and EML — wins either way</li>
+      </ul>
+    </div>
+
+    <div class="quote">
+      "The capacity we have in place are interchangeable between lasers and EMLs."
+      <div class="src">— Lumentum F2Q26 Earnings Call</div>
+    </div>
+    <div class="quote">
+      "Even if the mix shifts away from EML-based transceivers at 1.6T, the absolute numbers seem to be stratospherically high."
+      <div class="src">— Lumentum F1Q26 Earnings Call</div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 7: INP SHORTAGE -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="slide-num">Supply Dynamics</div>
+    <h2>Persistent InP shortage constrains EML supply, driving Lumentum to expand capacity and implement price hikes</h2>
+
+    <h3>Industry Voices on InP Shortage</h3>
+    <div class="quote">
+      "I think we could be in a very sustained long period of supply-demand imbalance on Indium Phosphide."
+      <div class="src">— Coherent F2Q26 Earnings Call</div>
+    </div>
+    <div class="quote">
+      "...the supply of upstream core materials has become increasingly tight...optical chips such as EML and CW lasers are experiencing more acute shortages..."
+      <div class="src">— Innolight, Jan 2026 Investor Conference Call</div>
+    </div>
+    <div class="quote">
+      "...we are disappointed that we were not able to ship Indium Phosphide substrates..."
+      <div class="src">— AXT, 2026 Needham Growth Conference</div>
+    </div>
+
+    <h3>Lumentum's Response</h3>
+    <div class="grid-2">
+      <div class="card" style="border-top:3px solid var(--ppt-green);">
+        <strong style="color:var(--ppt-green);">Capacity Expansion</strong>
+        <p class="text-sm mt-16">Improving in-house fab utilization; considering building additional capacity or acquiring existing fabs</p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--ppt-orange);">
+        <strong style="color:var(--ppt-orange);">Pricing Adjustment</strong>
+        <p class="text-sm mt-16">Has raised prices multiple times in response to surging demand</p>
+      </div>
+    </div>
+
+    <div class="quote">
+      "Our Indium Phosphide wafer fab capacity remains at a premium, fully allocated to meet surging customer demand...we really are sold out."
+      <div class="src">— Lumentum F2Q26 Earnings Call</div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 8: LASER REVENUE FORECAST -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="slide-num">Laser Forecast</div>
+    <h2>Lumentum's laser revenue is expected to maintain its rapid upward trajectory</h2>
+
+    <div class="grid-2">
+      <!-- Left: Laser Revenue -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h3 style="margin:0;">Laser Revenue ($M)</h3>
+          <div class="chart-legend">
+            <span><i style="background:var(--ppt-orange);"></i>Actual</span>
+            <span><i style="background:var(--ppt-gray);"></i>Estimate</span>
+          </div>
+        </div>
+        <div class="vbar-chart" style="height:260px;padding-top:20px;margin-top:12px;">
+          <div class="vbar">
+            <div class="vbar-yoy"></div>
+            <div class="vbar-value">$153</div>
+            <div class="vbar-bar" style="height:15px;background:var(--ppt-orange);"></div>
+            <div class="vbar-label">CY24</div>
+          </div>
+          <div class="vbar">
+            <div class="vbar-yoy">+202%</div>
+            <div class="vbar-value">$462</div>
+            <div class="vbar-bar" style="height:46px;background:var(--ppt-orange);"></div>
+            <div class="vbar-label">CY25</div>
+          </div>
+          <div class="vbar">
+            <div class="vbar-yoy">+126%</div>
+            <div class="vbar-value">$1,047</div>
+            <div class="vbar-bar" style="height:105px;background:var(--ppt-gray);"></div>
+            <div class="vbar-label">CY26E</div>
+          </div>
+          <div class="vbar">
+            <div class="vbar-yoy">+91%</div>
+            <div class="vbar-value">$1,999</div>
+            <div class="vbar-bar" style="height:200px;background:var(--ppt-gray);"></div>
+            <div class="vbar-label">CY27E</div>
+          </div>
+          <div class="vbar">
+            <div class="vbar-yoy">+30%</div>
+            <div class="vbar-value">$2,598</div>
+            <div class="vbar-bar" style="height:260px;background:var(--ppt-gray);"></div>
+            <div class="vbar-label">CY28E</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Laser TAM -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h3 style="margin:0;">Laser TAM by Bandwidth (Pbps)</h3>
+          <div class="chart-legend">
+            <span><i style="background:var(--ppt-blue);"></i>Actual</span>
+            <span><i style="background:var(--ppt-gray);"></i>Estimate</span>
+          </div>
+        </div>
+        <div class="vbar-chart" style="height:260px;padding-top:20px;margin-top:12px;">
+          <div class="vbar">
+            <div class="vbar-yoy"></div>
+            <div class="vbar-value">18</div>
+            <div class="vbar-bar" style="height:28px;background:var(--ppt-blue);"></div>
+            <div class="vbar-label">CY24</div>
+          </div>
+          <div class="vbar">
+            <div class="vbar-yoy">+109%</div>
+            <div class="vbar-value">38</div>
+            <div class="vbar-bar" style="height:58px;background:var(--ppt-blue);"></div>
+            <div class="vbar-label">CY25</div>
+          </div>
+          <div class="vbar">
+            <div class="vbar-yoy">+73%</div>
+            <div class="vbar-value">66</div>
+            <div class="vbar-bar" style="height:101px;background:var(--ppt-gray);"></div>
+            <div class="vbar-label">CY26E</div>
+          </div>
+          <div class="vbar">
+            <div class="vbar-yoy">+92%</div>
+            <div class="vbar-value">127</div>
+            <div class="vbar-bar" style="height:194px;background:var(--ppt-gray);"></div>
+            <div class="vbar-label">CY27E</div>
+          </div>
+          <div class="vbar">
+            <div class="vbar-yoy">+34%</div>
+            <div class="vbar-value">170</div>
+            <div class="vbar-bar" style="height:260px;background:var(--ppt-gray);"></div>
+            <div class="vbar-label">CY28E</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="text-muted text-sm" style="margin-top:12px;">TAM refers to the 400G+ laser total addressable market by bandwidth, excluding CPO</p>
+  </div>
+</section>
+
+<!-- SLIDE 9-10: TRANSCEIVERS -->
+<section class="slide" id="transceivers">
+  <div class="slide-inner">
+    <div class="slide-num">Transceivers</div>
+    <h2>Cloud Light gives Lumentum in-house PIC design capability; transceivers are the long-term strategic anchor</h2>
+
+    <div class="card mb-16">
+      <h3>Cloud Light's Position in Value Chain</h3>
+      <div class="flow flow-ppt">
+        <div class="flow-step">Discrete Laser (CW)</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step hl">SiPho PIC</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step hl">Optical Engine</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step hl">Module / Final Assembly</div>
+      </div>
+      <p class="text-muted text-sm mt-16"><span style="display:inline-block;width:12px;height:12px;background:var(--ppt-orange);border-radius:2px;vertical-align:middle;margin-right:4px;"></span>Cloud Light's coverage within the value chain</p>
+    </div>
+
+    <h3>Transceiver Market Share (Revenue-wise, 800G+, 2025E)</h3>
+    <div class="card">
+      <div class="hbar-row">
+        <div class="hbar-name">InnoLight</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:100%;background:var(--ppt-blue);">42.5%</div></div>
+        <div class="hbar-pct">~42.5%</div>
+      </div>
+      <div class="hbar-row">
+        <div class="hbar-name">Eoptolink</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:41%;background:var(--ppt-blue);"></div></div>
+        <div class="hbar-pct">~17.5%</div>
+      </div>
+      <div class="hbar-row">
+        <div class="hbar-name">Coherent</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:33%;background:var(--ppt-blue);"></div></div>
+        <div class="hbar-pct">~14%</div>
+      </div>
+      <div class="hbar-row">
+        <div class="hbar-name" style="color:var(--ppt-orange);font-weight:700;">Lumentum</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:8%;background:var(--ppt-orange);"></div></div>
+        <div class="hbar-pct" style="color:var(--ppt-orange);">~3.5%</div>
+      </div>
+      <div class="hbar-row">
+        <div class="hbar-name">Accelink</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:7%;background:var(--ppt-blue);"></div></div>
+        <div class="hbar-pct">~3%</div>
+      </div>
+      <div class="hbar-row">
+        <div class="hbar-name">Others</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:46%;background:#A5A5A5;"></div></div>
+        <div class="hbar-pct">~19.5%</div>
+      </div>
+    </div>
+
+    <h3>Strategic View: Components First</h3>
+    <div class="quote">
+      "We think of ourselves as a laser supplier first and then a transceiver supplier a distant second."
+      <div class="src">— Dec 2025 Conference</div>
+    </div>
+    <div class="quote">
+      "I see transceivers as a means to an end. We want to grow our component business...I'd like to skew the company much more to components."
+      <div class="src">— Dec 2025 Conference</div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 11: TRANSCEIVER FORECAST -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="slide-num">Transceiver Forecast</div>
+    <h2>Lumentum's transceiver revenue is expected to grow with the market</h2>
+
+    <div class="grid-2">
+      <!-- Left: Transceiver Revenue -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h3 style="margin:0;">LITE Transceiver Revenue ($M)</h3>
+          <div class="chart-legend">
+            <span><i style="background:var(--ppt-orange);"></i>Actual</span>
+            <span><i style="background:var(--ppt-gray);"></i>Estimate</span>
+          </div>
+        </div>
+        <div class="vbar-chart" style="height:240px;padding-top:20px;margin-top:12px;">
+          <div class="vbar">
+            <div class="vbar-yoy"></div>
+            <div class="vbar-value">$238</div>
+            <div class="vbar-bar" style="height:39px;background:var(--ppt-orange);"></div>
+            <div class="vbar-label">CY24</div>
+          </div>
+          <div class="vbar">
+            <div class="vbar-yoy">+59%</div>
+            <div class="vbar-value">$378</div>
+            <div class="vbar-bar" style="height:62px;background:var(--ppt-orange);"></div>
+            <div class="vbar-label">CY25</div>
+          </div>
+          <div class="vbar">
+            <div class="vbar-yoy">+100%</div>
+            <div class="vbar-value">$754</div>
+            <div class="vbar-bar" style="height:124px;background:var(--ppt-gray);"></div>
+            <div class="vbar-label">CY26E</div>
+          </div>
+          <div class="vbar">
+            <div class="vbar-yoy">+61%</div>
+            <div class="vbar-value">$1,211</div>
+            <div class="vbar-bar" style="height:200px;background:var(--ppt-gray);"></div>
+            <div class="vbar-label">CY27E</div>
+          </div>
+          <div class="vbar">
+            <div class="vbar-yoy">+20%</div>
+            <div class="vbar-value">$1,454</div>
+            <div class="vbar-bar" style="height:240px;background:var(--ppt-gray);"></div>
+            <div class="vbar-label">CY28E</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: AI Transceiver TAM -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h3 style="margin:0;">AI Transceiver TAM (K units)</h3>
+          <div class="chart-legend">
+            <span><i style="background:var(--ppt-blue);"></i>Actual</span>
+            <span><i style="background:var(--ppt-gray);"></i>Estimate</span>
+          </div>
+        </div>
+        <div class="vbar-chart" style="height:240px;padding-top:20px;margin-top:12px;">
+          <div class="vbar">
+            <div class="vbar-yoy"></div>
+            <div class="vbar-value">13,858</div>
+            <div class="vbar-bar" style="height:44px;background:var(--ppt-blue);"></div>
+            <div class="vbar-label">CY25</div>
+          </div>
+          <div class="vbar">
+            <div class="vbar-yoy">+69%</div>
+            <div class="vbar-value">23,451</div>
+            <div class="vbar-bar" style="height:74px;background:var(--ppt-gray);"></div>
+            <div class="vbar-label">CY26E</div>
+          </div>
+          <div class="vbar">
+            <div class="vbar-yoy">+104%</div>
+            <div class="vbar-value">47,729</div>
+            <div class="vbar-bar" style="height:151px;background:var(--ppt-gray);"></div>
+            <div class="vbar-label">CY27E</div>
+          </div>
+          <div class="vbar">
+            <div class="vbar-yoy">+59%</div>
+            <div class="vbar-value">76,111</div>
+            <div class="vbar-bar" style="height:240px;background:var(--ppt-gray);"></div>
+            <div class="vbar-label">CY28E</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 12-13: OCS -->
+<section class="slide" id="ocs">
+  <div class="slide-inner">
+    <div class="slide-num">Optical Circuit Switches (OCS)</div>
+    <h2>Google's TPU Superpod leverages OCS for all-optical scale-up, eliminating latency and cost of O-E-O conversion</h2>
+
+    <div class="card mb-16">
+      <h3>OCS in the Data Center Network</h3>
+      <div class="grid-3">
+        <div style="text-align:center;padding:20px;border:2px solid var(--border);border-radius:8px;">
+          <div style="width:48px;height:48px;border-radius:50%;background:var(--ppt-blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:8px;">FE</div>
+          <div><strong>Front-end Network</strong></div>
+          <p class="text-sm text-muted">User-facing traffic</p>
+        </div>
+        <div style="text-align:center;padding:20px;border:2px solid var(--border);border-radius:8px;">
+          <div style="width:48px;height:48px;border-radius:50%;background:var(--ppt-blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:8px;">SO</div>
+          <div><strong>Scale-out Network</strong></div>
+          <p class="text-sm text-muted">Inter-cluster communication</p>
+        </div>
+        <div style="text-align:center;padding:20px;border:2px solid var(--ppt-orange);border-radius:8px;background:rgba(237,125,49,.06);">
+          <div style="width:48px;height:48px;border-radius:50%;background:var(--ppt-orange);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:8px;">SU</div>
+          <div><strong style="color:var(--ppt-orange);">Scale-up Network (OCS)</strong></div>
+          <p class="text-sm text-muted">Intra-cluster, all-optical switching</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Lumentum's Role</h3>
+      <ul>
+        <li><strong>Primary system-level vendor</strong> for Google's OCS architecture</li>
+        <li>Core supplier for nearly all critical optical components</li>
+        <li>Assembles externally procured sensors with in-house filters into complete modules</li>
+        <li>End-to-end MEMS-based OCS platform</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 14: OCS FORECAST -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="slide-num">OCS Forecast</div>
+    <h2>OCS backlog has surged past $400M (mainly 2H) and is poised for explosive growth</h2>
+
+    <div class="grid-3 mb-16">
+      <div class="card stat-box">
+        <div class="num" style="color:var(--ppt-orange);">$400M+</div>
+        <div class="label">Order Backlog (CY26)</div>
+      </div>
+      <div class="card stat-box">
+        <div class="num" style="color:var(--ppt-orange);">1,500%</div>
+        <div class="label">YoY Growth (Mid-2026)</div>
+      </div>
+      <div class="card stat-box">
+        <div class="num" style="color:var(--ppt-orange);">$480M</div>
+        <div class="label">CY2026E Revenue</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h3 style="margin:0;">OCS Quarterly Revenue ($M)</h3>
+        <div class="chart-legend">
+          <span><i style="background:var(--ppt-orange);"></i>Near-term</span>
+          <span><i style="background:var(--ppt-gray);"></i>Estimate</span>
+        </div>
+      </div>
+      <div class="qbar-chart" style="height:280px;margin-top:16px;">
+        <div class="qbar">
+          <div class="qbar-bar" style="height:5px;background:var(--ppt-orange);" data-val="C3Q25: $8M"></div>
+          <div class="qbar-label">Q3'25</div>
+        </div>
+        <div class="qbar">
+          <div class="qbar-bar" style="height:9px;background:var(--ppt-orange);" data-val="C4Q25: $16M"></div>
+          <div class="qbar-label">Q4'25</div>
+        </div>
+        <div class="qbar">
+          <div class="qbar-bar" style="height:18px;background:var(--ppt-orange);" data-val="C1Q26E: $32M"></div>
+          <div class="qbar-label">Q1'26</div>
+        </div>
+        <div class="qbar">
+          <div class="qbar-bar" style="height:36px;background:var(--ppt-orange);" data-val="C2Q26E: $64M"></div>
+          <div class="qbar-label">Q2'26</div>
+        </div>
+        <div class="qbar">
+          <div class="qbar-bar" style="height:73px;background:var(--ppt-orange);" data-val="C3Q26E: $128M"></div>
+          <div class="qbar-label">Q3'26</div>
+        </div>
+        <div class="qbar">
+          <div class="qbar-bar" style="height:146px;background:var(--ppt-orange);" data-val="C4Q26E: $256M"></div>
+          <div class="qbar-label">Q4'26</div>
+        </div>
+        <div class="qbar">
+          <div class="qbar-bar" style="height:175px;background:var(--ppt-gray);" data-val="C1Q27E: $307M"></div>
+          <div class="qbar-label">Q1'27</div>
+        </div>
+        <div class="qbar">
+          <div class="qbar-bar" style="height:201px;background:var(--ppt-gray);" data-val="C2Q27E: $353M"></div>
+          <div class="qbar-label">Q2'27</div>
+        </div>
+        <div class="qbar">
+          <div class="qbar-bar" style="height:215px;background:var(--ppt-gray);" data-val="C3Q27E: $378M"></div>
+          <div class="qbar-label">Q3'27</div>
+        </div>
+        <div class="qbar">
+          <div class="qbar-bar" style="height:230px;background:var(--ppt-gray);" data-val="C4Q27E: $404M"></div>
+          <div class="qbar-label">Q4'27</div>
+        </div>
+        <div class="qbar">
+          <div class="qbar-bar" style="height:242px;background:var(--ppt-gray);" data-val="C1Q28E: $425M"></div>
+          <div class="qbar-label">Q1'28</div>
+        </div>
+        <div class="qbar">
+          <div class="qbar-bar" style="height:254px;background:var(--ppt-gray);" data-val="C2Q28E: $446M"></div>
+          <div class="qbar-label">Q2'28</div>
+        </div>
+        <div class="qbar">
+          <div class="qbar-bar" style="height:266px;background:var(--ppt-gray);" data-val="C3Q28E: $468M"></div>
+          <div class="qbar-label">Q3'28</div>
+        </div>
+        <div class="qbar">
+          <div class="qbar-bar" style="height:280px;background:var(--ppt-gray);" data-val="C4Q28E: $492M"></div>
+          <div class="qbar-label">Q4'28</div>
+        </div>
+      </div>
+      <p class="text-muted text-sm" style="margin-top:8px;">Hover over bars to see exact values</p>
+    </div>
+
+    <div class="card mt-16">
+      <h3>Quarterly Growth Rates</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <tr><th></th><th>C4Q25</th><th>C1Q26E</th><th>C2Q26E</th><th>C3Q26E</th><th>C4Q26E</th><th>C1Q27E</th><th>C2Q27E</th></tr>
+          <tr><td><strong>QoQ</strong></td><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td>20%</td><td>15%</td></tr>
+          <tr><td><strong>YoY</strong></td><td>—</td><td>—</td><td>—</td><td>1,500%</td><td>1,500%</td><td>860%</td><td>452%</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="quote">
+      "Customer demand for OCS is intensifying. Our order backlog now has surged well past $400 million, the majority of which is slated for shipment in the second half of this calendar year."
+      <div class="src">— Lumentum F2Q26 Earnings Call</div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 15-17: CPO -->
+<section class="slide" id="cpo">
+  <div class="slide-inner">
+    <div class="slide-num">Co-Packaged Optics (<span class="term" style="border-bottom-color:var(--accent2);">CPO<span class="tip">Co-Packaged Optics — packaging optical engines directly alongside switch ASICs on the same substrate, reducing power and latency vs. pluggable transceivers. NVIDIA is deploying CPO in its next-gen networking switches.</span></span>)</div>
+    <h2>Lumentum is a key <span class="term">ELS<span class="tip">External Laser Source — a module containing multiple high-power CW lasers that feeds light into co-packaged optical engines. Lumentum is the primary ELS supplier for NVIDIA's CPO switches.</span></span> supplier for NVIDIA's CPO networking switches</h2>
+
+    <div class="card mb-16">
+      <h3>CPO Value Chain</h3>
+      <div class="flow flow-ppt">
+        <div class="flow-step hl">External Laser Source (ELS)<div style="font-size:10px;opacity:.8;margin-top:2px;">⬆ Lumentum</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Optical Engines</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">CPO Package<div style="font-size:10px;opacity:.8;margin-top:2px;">(co-packaged w/ Switch ASIC)</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Final Customer</div>
+      </div>
+      <p class="text-muted text-sm mt-16">The ELS delivers data-free CW light to optical engines co-packaged with switch ASICs</p>
+    </div>
+
+    <h3>NVIDIA's CPO Timeline</h3>
+    <div class="timeline">
+      <div class="event">
+        <div class="date">2020</div>
+        <p>Demonstrated CPO design at GTC — integrating optical engines with GPUs</p>
+      </div>
+      <div class="event">
+        <div class="date">2022</div>
+        <p>Presented strategic goals for Scale-across DWDM CPO at OFC</p>
+      </div>
+      <div class="event">
+        <div class="date">2023–2024</div>
+        <p>Collaborated with TSMC and Broadcom on SiPho technology and CPO</p>
+      </div>
+      <div class="event">
+        <div class="date" style="color:var(--ppt-orange);">Mar 2025</div>
+        <p>Officially unveiled first CPO SiPho system at GTC — COUPE packaging co-developed with TSMC</p>
+      </div>
+      <div class="event">
+        <div class="date" style="color:var(--ppt-orange);">2026</div>
+        <p>Shipment of CPO-integrated Quantum-X and Spectrum-X switches begins</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 18: CPO DEPLOYMENT -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="slide-num">CPO Deployment Roadmap</div>
+    <h2>CPO starts with scale-out switches in 2026, then expands into scale-up networks over time</h2>
+
+    <div class="grid-2">
+      <div class="card" style="border-top:3px solid var(--ppt-orange);">
+        <h3 style="border-left-color:var(--ppt-orange);">Phase 1: Scale-Out (2026)</h3>
+        <ul>
+          <li><strong>Quantum-X Photonics</strong> — InfiniBand switch</li>
+          <li><strong>Spectrum-X Photonics</strong> — Ethernet switch</li>
+          <li>First CPO deployment at hyperscale</li>
+        </ul>
+        <div style="margin-top:12px;padding:8px 12px;background:var(--ppt-peach);border-radius:6px;font-size:12px;color:#444;">
+          Initial ramp — estimated ~$75M in C4Q26E
+        </div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--ppt-blue);">
+        <h3 style="border-left-color:var(--ppt-blue);">Phase 2: Scale-Up (2027+)</h3>
+        <ul>
+          <li>CPO switches within the <strong>NVLink scale-up domain</strong></li>
+          <li>Shipment may start in 2027 with <strong>Rubin Ultra-NVL576</strong></li>
+          <li>Significantly larger addressable market</li>
+        </ul>
+        <div style="margin-top:12px;padding:8px 12px;background:#e8f0fe;border-radius:6px;font-size:12px;color:#444;">
+          Full volume — multi-hundred-million-dollar orders in C1H27
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 19: CPO FORECAST -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="slide-num">CPO Forecast</div>
+    <h2>Lumentum has secured a multi-hundred-million-dollar order, expected to be realized in C1H27</h2>
+
+    <div class="grid-2 mb-16">
+      <div class="card stat-box">
+        <div class="num" style="color:var(--ppt-orange);">~$75M</div>
+        <div class="label">C4Q26E Revenue</div>
+      </div>
+      <div class="card stat-box">
+        <div class="num" style="color:var(--ppt-orange);">Multi-$100M</div>
+        <div class="label">Order for C1H27</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h3 style="margin:0;">CPO Quarterly Revenue ($M)</h3>
+        <div class="chart-legend">
+          <span><i style="background:var(--ppt-orange);"></i>Near-term</span>
+          <span><i style="background:var(--ppt-gray);"></i>Estimate</span>
+        </div>
+      </div>
+      <div class="qbar-chart" style="height:280px;margin-top:16px;">
+        <div class="qbar">
+          <div class="qbar-bar" style="height:2px;background:var(--ppt-orange);" data-val="C3Q26E: $0M"></div>
+          <div class="qbar-label">Q3'26</div>
+        </div>
+        <div class="qbar">
+          <div class="qbar-bar" style="height:42px;background:var(--ppt-orange);" data-val="C4Q26E: $75M"></div>
+          <div class="qbar-label">Q4'26</div>
+        </div>
+        <div class="qbar">
+          <div class="qbar-bar" style="height:84px;background:var(--ppt-orange);" data-val="C1Q27E: $150M"></div>
+          <div class="qbar-label">Q1'27</div>
+        </div>
+        <div class="qbar">
+          <div class="qbar-bar" style="height:168px;background:var(--ppt-orange);" data-val="C2Q27E: $300M"></div>
+          <div class="qbar-label">Q2'27</div>
+        </div>
+        <div class="qbar">
+          <div class="qbar-bar" style="height:193px;background:var(--ppt-gray);" data-val="C3Q27E: $345M"></div>
+          <div class="qbar-label">Q3'27</div>
+        </div>
+        <div class="qbar">
+          <div class="qbar-bar" style="height:222px;background:var(--ppt-gray);" data-val="C4Q27E: $397M"></div>
+          <div class="qbar-label">Q4'27</div>
+        </div>
+        <div class="qbar">
+          <div class="qbar-bar" style="height:237px;background:var(--ppt-gray);" data-val="C1Q28E: $425M"></div>
+          <div class="qbar-label">Q1'28</div>
+        </div>
+        <div class="qbar">
+          <div class="qbar-bar" style="height:253px;background:var(--ppt-gray);" data-val="C2Q28E: $454M"></div>
+          <div class="qbar-label">Q2'28</div>
+        </div>
+        <div class="qbar">
+          <div class="qbar-bar" style="height:267px;background:var(--ppt-gray);" data-val="C3Q28E: $477M"></div>
+          <div class="qbar-label">Q3'28</div>
+        </div>
+        <div class="qbar">
+          <div class="qbar-bar" style="height:280px;background:var(--ppt-gray);" data-val="C4Q28E: $501M"></div>
+          <div class="qbar-label">Q4'28</div>
+        </div>
+      </div>
+      <p class="text-muted text-sm" style="margin-top:8px;">Hover over bars to see exact values</p>
+    </div>
+
+    <div class="card mt-16">
+      <h3>Quarterly Growth Rates</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <tr><th></th><th>C4Q26E</th><th>C1Q27E</th><th>C2Q27E</th><th>C3Q27E</th><th>C4Q27E</th></tr>
+          <tr><td><strong>QoQ</strong></td><td>New</td><td>100%</td><td>100%</td><td>15%</td><td>15%</td></tr>
+          <tr><td><strong>YoY</strong></td><td>—</td><td>—</td><td>—</td><td>—</td><td>429%</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="quote">
+      "...we would expect somewhere around $50 million in the fourth calendar quarter. Perhaps more...And then this multi-hundred-million-dollar order...really is clicking in in the first half of 2027."
+      <div class="src">— Lumentum F2Q26 Earnings Call</div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 20: FUTURE -->
+<section class="slide" id="future">
+  <div class="slide-inner">
+    <div class="slide-num">Looking Ahead</div>
+    <h2>The next frontier: space data centers would still require Lumentum's lasers and optical transceivers</h2>
+
+    <div class="card" style="background:linear-gradient(135deg,#0a2540,#0d3b66);color:#fff;padding:40px;">
+      <div style="text-align:center;margin-bottom:24px;">
+        <div style="font-size:48px;">🚀</div>
+        <h3 style="color:var(--accent);border:none;padding:0;margin:12px 0 0;">Data Centers in Space</h3>
+      </div>
+      <div class="grid-2" style="gap:24px;">
+        <div style="background:rgba(255,255,255,.08);border-radius:8px;padding:20px;">
+          <p style="font-style:italic;font-size:14px;opacity:.9;">"Mark my words: in 36 months, probably closer to 30 months, the most economically compelling place to put AI will be space."</p>
+          <p style="font-weight:600;margin-top:8px;color:var(--accent);font-size:13px;">— Elon Musk, Feb 2026</p>
+        </div>
+        <div style="background:rgba(255,255,255,.08);border-radius:8px;padding:20px;">
+          <p style="font-style:italic;font-size:14px;opacity:.9;">"In 10 years, nearly all new data centers will be being built in outer space."</p>
+          <p style="font-weight:600;margin-top:8px;color:var(--accent);font-size:13px;">— Philip Johnston, CEO of Starcloud (Nvidia-backed), Oct 2025</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:var(--primary);color:rgba(255,255,255,.6);text-align:center;padding:32px;font-size:13px;">
+  Lumentum (NASDAQ: LITE) — Intro Deck | Feb 2026<br>
+  <span style="font-size:11px;">This material is for informational purposes only and does not constitute investment advice.</span>
+</footer>
+
+<!-- Scroll highlight for nav + fade-in animations -->
+<script>
+  // Nav scroll highlighting
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav .nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+
+  // Fade-in on scroll for quotes and cards
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.quote, .card').forEach(el => {
+    el.classList.add('fade-in');
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
